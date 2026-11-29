@@ -61,3 +61,19 @@ Your username and password are saved in your browser's extension storage on your
 ---
 
 This is a personal project and is not an official Sapir College product.
+
+---
+
+## How to Find Stored Credentials (Windows)
+
+1. Open your browser's **Extensions** page (`chrome://extensions`, `opera://extensions`, etc.), enable **Developer mode**, and copy the extension's **ID**.
+2. Open a new tab and go to `chrome://version` (or `opera://version` / `edge://version`). Locate **Profile Path** *(make sure you do **not** copy Executable Path)*.
+3. Press `Win + R`, paste your **Profile Path**, and append `\Local Extension Settings`.
+   - **Example:** `C:\Users\<username>\AppData\Roaming\Opera Software\Opera GX Stable\Default\Local Extension Settings`
+   - *Tip:* If you can't find the ID there, try `\Sync Extension Settings` instead.
+4. Open the folder matching your extension's **ID**.
+5. Look for a `.log` file (for example, `000003.log`). If the browser blocks you from opening it, copy the file to your Desktop and open the copy with Notepad.
+6. Most of the file will look like binary gibberish, but your `username` and `password` will be readable in plain text inside quotation marks (`"..."`), usually near the top.
+
+> [!WARNING]
+> **Security Notice:** Credentials are stored locally in plain text **without encryption**. Your username and password are not protected against local access or malware.
